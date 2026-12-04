@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(180deg, #74ebd5 0%, #ACB6E5 60%, #fde2e4 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #fff7ad 10%, #ffd700 60%, #ff9a00 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 40px #ffd700,
+                0 0 80px rgba(255, 165, 0, 0.6);
+        }
+
+        .car {
+            position: absolute;
+            bottom: 100px;
+            left: -250px;
+            width: 210px;
+            height: 55px;
+            background: linear-gradient(180deg, #ff4b2b 0%, #ff416c 50%, #b31217 100%);
+            border-radius: 15px 45px 8px 8px;
+            box-shadow: 
+                0 12px 15px -5px rgba(0, 0, 0, 0.6),
+                18px 5px 25px rgba(255, 255, 150, 0.7);
+            z-index: 2;
+            animation: drive 3s ease-out 1 forwards;
+        }
+
+        .car::before {
+            content: '';
+            position: absolute;
+            left: 35px;
+            top: -26px;
+            width: 115px;
+            height: 28px;
+            background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 50%, #2c3e50 100%);
+            border-radius: 20px 35px 0 0;
+            border: 3px solid #d92027;
+            border-bottom: none;
+        }
+
+        .car::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 25px;
+            width: 24px;
+            height: 24px;
+            background-color: #dcdde1;
+            border: 11px solid #1a1a1a;
+            border-radius: 50%;
+            box-shadow: 
+                115px 0 0 -11px #dcdde1,
+                115px 0 0 0 #1a1a1a;
+        }
+
+        .road-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            background: linear-gradient(180deg, #434343 0%, #1c1c1c 100%);
+            border-top: 6px solid #7f8c8d;
+            z-index: 1;
+        }
+
+        .road-line::after {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                #bdc3c7 0px,
+                #bdc3c7 45px,
+                transparent 45px,
+                transparent 90px
+            );
+        }
+
+        @keyframes drive {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(100vw + 20px));
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="car"></div>
+    <div class="road-line"></div>
+</body>
+</html>
